@@ -11,8 +11,6 @@ node_modules
 dist
 dist-ssr
 *.local
-# Note: we explicitly want .env.local to be tracked for Vercel, so we won't ignore it here.
-!.env.local
 
 # Editor directories and files
 .vscode/*

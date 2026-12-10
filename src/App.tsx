@@ -15,7 +15,7 @@ interface Preset {
 interface HistoryItem {
   id: string
   preset: string
-  status: 'complete' | 'processing' | 'failed'
+  status: 'pending' | 'complete' | 'processing' | 'failed'
   timestamp: string
   duration?: string
   strength?: number
@@ -696,7 +696,7 @@ const BASlider = ({ beforeUrl, afterUrl, beforeGradient, afterGradient }: { befo
 }
 
 // ─── RESULT ───────────────────────────────────────────────────────────────────
-const ResultScreen = ({ preset, originalUrl, resultUrl, onTryAgain, onNewUpload, onHistory, showToast }: { preset: string; originalUrl: string; resultUrl: string; onTryAgain: () => void; onNewUpload: () => void; onHistory: () => void; showToast: (m: string) => void }) => {
+const ResultScreen = ({ preset, originalUrl, resultUrl, onTryAgain, onNewUpload, onHistory, showToast }: { preset: string; originalUrl: string; resultUrl: string; onTryAgain: () => void; onNewUpload: () => void; onHistory: () => void; showToast: (m: string, type?: 'success' | 'error' | 'info') => void }) => {
   const pData = PRESETS.find(p => p.id === preset)
   const beforeGradient = 'linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)'
   const afterGradient = pData?.gradient ?? 'linear-gradient(135deg,#7B2FFF 0%,#4A0FBF 100%)'

@@ -86,14 +86,17 @@ app.post('/api/upload', async (req, res) => {
 });
 
 const PRESET_MAP = {
-  'Cinematic': 'Cyberpunk',
-  'Anime': 'Ghibli Anime',
-  'Oil Paint': 'Oil Painting',
-  'Neon City': 'Neon Dream',
-  'Dreamscape': 'Dark Fantasy',
-  'Vintage Film': 'Retro Sci-Fi',
-  'Watercolor': 'Watercolor',
-  'Noir': 'No Art Style'
+  'cinematic': 'Cyberpunk',
+  'anime': 'Ghibli Anime',
+  'oil-paint': 'Oil Painting',
+  'oil paint': 'Oil Painting',
+  'neon-city': 'Neon Dream',
+  'neon city': 'Neon Dream',
+  'dreamscape': 'Dark Fantasy',
+  'vintage': 'Retro Sci-Fi',
+  'vintage film': 'Retro Sci-Fi',
+  'watercolor': 'Watercolor',
+  'noir': 'No Art Style',
 };
 
 app.post('/api/transform', async (req, res) => {
@@ -102,7 +105,7 @@ app.post('/api/transform', async (req, res) => {
     console.log('[Real API] Starting Magic Hour transform for video:', videoUrl);
     
     // 1. Map preset to allowed art style
-    const artStyle = PRESET_MAP[preset] || 'No Art Style';
+    const artStyle = PRESET_MAP[String(preset || '').toLowerCase()] || 'No Art Style';
     
     // 2. Download from Cloudinary to a Buffer
     console.log('[Real API] Downloading video from Cloudinary...');
